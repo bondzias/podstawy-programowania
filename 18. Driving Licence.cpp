@@ -9,26 +9,23 @@ using namespace std;
 string driver(const array<string, 5> &data) {
   string result = "";
 
-  // 1-5: Pierwsze 5 liter nazwiska wielkimi literami (brakujące zastępujemy '9')
   string surname = data[2];
+  int len = surname.size();
   for (int i = 0; i < 5; i++) {
-    if (i < (int)surname.size()) {
+    if (i < len) {
       result += toupper(surname[i]);
     } else {
       result += '9';
     }
   }
 
-  // Wyciągamy rok, nazwę miesiąca i dzień z daty (np. "01-Jan-2000" lub "01-January-2000")
   string dob = data[3];
   string day = dob.substr(0, 2);
   string monthName = dob.substr(3, 3);
   string year = dob.substr(dob.size() - 4);
 
-  // 6: Cyfra dziesiątek roku urodzenia
   result += year[2];
 
-  // 7-8: Numer miesiąca (dla kobiet dodajemy 50)
   int month = 1;
   if (monthName == "Jan") month = 1;
   else if (monthName == "Feb") month = 2;
@@ -51,13 +48,9 @@ string driver(const array<string, 5> &data) {
   }
   result += to_string(month);
 
-  // 9-10: Dzień urodzenia
   result += day;
-
-  // 11: Ostatnia cyfra roku urodzenia
   result += year[3];
 
-  // 12-13: Inicjał pierwszego i drugiego imienia (lub '9', jeśli brak drugiego)
   result += toupper(data[0][0]);
   if (!data[1].empty()) {
     result += toupper(data[1][0]);
@@ -65,7 +58,6 @@ string driver(const array<string, 5> &data) {
     result += '9';
   }
 
-  // 14-16: Stała końcówka wymagana w zadaniu
   result += "9AA";
 
   return result;
